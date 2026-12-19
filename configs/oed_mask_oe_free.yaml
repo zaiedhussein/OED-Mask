@@ -1,0 +1,55 @@
+# Track A (Strictly Zero-Outlier-Exposure) OED-Mask configuration
+# Run scripts/fit_ols_track_a.py after training to fit closed-form P1 OLS orthogonal projection.
+model:
+  backbone: facebook/mask2former-swin-base-IN21k-cityscapes-panoptic
+  num_classes: 19
+  sem_dim: 64
+  num_obj_queries: 20
+  coupler_type: 2b_dhc
+  track_b_oe: false
+  use_vis_ca: true
+  use_photometric: true
+  use_hr_resproj: true
+
+training:
+  seeds: [42, 137, 2027]
+  epochs: 4
+  max_steps_per_epoch: 120
+  batch_size: 2
+  image_size: [512, 1024]
+  lr_backbone: 1.5e-5
+  lr_heads: 2.0e-4
+  weight_decay: 0.01
+  grad_clip_norm: 2.0
+  adverse_prob: 0.80
+  oe_prob: 0.0
+  ema_decay: 0.96
+  grad_checkpointing: false
+
+losses:
+  w_seg: 1.5
+  w_ret: 0.5
+  w_psem: 0.4
+  w_zinv: 1.0
+  w_het: 0.25
+  w_p1: 0.6
+  w_orth: 0.5
+  w_oln: 0.5
+  w_oe: 0.0
+  w_m4: 1.2
+  use_guot: true
+  use_auiou_surrogate: true
+  eps_ot: 0.05
+  rho_ot: 0.50
+  sinkhorn_iters: 12
+  lambda_iou: 2.0
+  lambda_neg: 0.5
+  m_ood: 2.5
+
+decoder:
+  z_levels: [1.6, 2.5, 3.5]
+  ring_kernel: 7
+  ring_bonus: 0.25
+  suppress_gamma: 1.5
+  nms_iou: 0.45
+  max_instances: 25

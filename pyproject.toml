@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oed-mask"
+version = "1.0.0"
+description = "Orthogonal Epistemic-Aleatoric Mask Transformers for Adverse-Weather Open-World Driving Perception"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Abdulaziz Aldegheishem"},
+  {name = "Zaied Alhaj"},
+  {name = "Nabil Alrajeh"},
+]
+dependencies = [
+  "torch>=2.1.0",
+  "torchvision>=0.16.0",
+  "transformers>=4.40.0",
+  "numpy>=1.24.0",
+  "scipy>=1.11.0",
+  "scikit-learn>=1.3.0",
+  "Pillow>=10.0.0",
+  "PyYAML>=6.0",
+  "pycocotools>=2.0.7",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["oed_mask*"]
